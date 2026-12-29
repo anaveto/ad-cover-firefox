@@ -86,3 +86,7 @@ ad-cover-firefox/
 ```
 
 Development checks: `npx web-ext lint --source-dir extension`.
+
+## Licence
+
+Public domain under the [Unlicense](LICENSE).
