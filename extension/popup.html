@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ad Cover</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main id="app" class="app" hidden>
+    <header class="head">
+      <div class="brand">
+        <img src="icons/icon-32.png" alt="" width="22" height="22">
+        <span>Ad Cover</span>
+      </div>
+      <label class="toggle" title="Show or hide saved covers on every page">
+        <span class="toggle-label">Show covers</span>
+        <input id="enabled" type="checkbox">
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <p id="page-label" class="page-label"></p>
+
+    <button id="select" class="btn btn-primary" type="button">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+        <path d="M8 1v4M8 11v4M1 8h4M11 8h4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        <rect x="5" y="5" width="6" height="6" rx="1" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+      <span class="btn-label">Select area to cover</span>
+      <span id="shortcut-badge" class="shortcut-badge" hidden></span>
+    </button>
+
+    <section class="covers-section" aria-labelledby="covers-heading">
+      <div class="section-head">
+        <h2 id="covers-heading">Covers on this page</h2>
+        <span id="cover-count" class="count">0</span>
+      </div>
+      <ul id="cover-list" class="cover-list"></ul>
+      <p id="empty" class="empty">No covers yet. Click “Select area to cover”, then drag a box over an ad on the video.</p>
+    </section>
+
+    <div class="actions">
+      <button id="edit" class="btn btn-secondary" type="button">Edit on page</button>
+      <button id="clear" class="btn btn-secondary btn-danger" type="button">Clear all</button>
+    </div>
+
+    <section class="templates-section" aria-labelledby="templates-heading">
+      <div class="section-head">
+        <h2 id="templates-heading">Templates</h2>
+        <span id="template-count" class="count">0</span>
+      </div>
+      <form id="template-form" class="template-form">
+        <input id="template-name" class="template-input" type="text" maxlength="60" placeholder="Name this set of covers…" aria-label="Template name" autocomplete="off" spellcheck="false" disabled>
+        <button id="template-save" class="btn-template-save" type="submit" disabled>Save</button>
+      </form>
+      <ul id="template-list" class="template-list"></ul>
+      <p id="template-empty" class="empty template-empty">Save this page’s covers as a named template, then apply it to other videos with one click.</p>
+    </section>
+
+    <p class="tip">Drag boxes over ads, then press <kbd>Esc</kbd> or <strong>Done</strong>. In <strong>Edit on page</strong> mode, drag a cover to move it, or drag its corners and edges to resize.</p>
+    <p id="notice" class="notice" role="alert" hidden></p>
+  </main>
+
+  <div id="loading" class="loading">Loading…</div>
+
+  <section id="unavailable" class="unavailable" hidden>
+    <div class="brand">
+      <img src="icons/icon-32.png" alt="" width="22" height="22">
+      <span>Ad Cover</span>
+    </div>
+    <p id="unavailable-text">Ad Cover can’t run on this page.</p>
+    <p class="muted">Open a regular website tab (YouTube, Twitch, etc.) and try again.</p>
+  </section>
+
+  <script src="popup.js"></script>
+</body>
+</html>
